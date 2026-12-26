@@ -1,18 +1,14 @@
-"""
-File manager module for the CET3016 Music Playlist Sorter.
-
-Handles importing and exporting playlists using text files.
-"""
+"""Read and write playlists in a text file."""
 
 from song import Song
 from playlist import Playlist
 
 
 class FileManager:
-    """Manage playlist data stored in text files."""
+    """Save and load playlist data."""
 
     def export_playlists(self, playlists, filename="playlists.txt"):
-        """Export playlists and their songs into a readable text file."""
+        """Write playlists to a text file."""
 
         try:
             with open(filename, "w", encoding="utf-8") as file:
@@ -39,7 +35,7 @@ class FileManager:
             return False
 
     def import_playlist(self, filename):
-        """Import playlists and songs from a text file."""
+        """Read playlists from a text file."""
 
         playlists = []
         current_playlist = None

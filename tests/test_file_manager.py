@@ -1,3 +1,5 @@
+"""Tests for playlist file import and export."""
+
 import unittest
 import tempfile
 import os
@@ -8,8 +10,10 @@ from file_manager import FileManager
 
 
 class TestFileManager(unittest.TestCase):
+    """Check saving and loading playlists."""
 
     def setUp(self):
+        """Create a file manager."""
         self.manager = FileManager()
 
     def test_export_and_import_playlists(self):

@@ -1,3 +1,4 @@
+"""Tests for playlists and playlist management."""
 
 import unittest
 
@@ -7,8 +8,10 @@ from playlist_manager import PlaylistManager
 
 
 class TestMusicPlaylistSorter(unittest.TestCase):
+    """Check playlist operations."""
 
     def setUp(self):
+        """Set up an empty playlist and manager."""
         self.playlist = Playlist("Favourite Songs")
         self.manager = PlaylistManager()
 
@@ -56,10 +59,22 @@ class TestMusicPlaylistSorter(unittest.TestCase):
         self.playlist.add_song(
             Song("perfect", "Another Singer", "Pop")
         )
+        self.manager.playlists.append(self.playlist)
+        other_playlist = Playlist("Other")
+        other_playlist.add_song(Song("PERFECT", "Someone", "Pop"))
+        self.manager.playlists.append(other_playlist)
 
         self.assertEqual(
-            len(self.playlist.find_duplicates()), 1
+            self.manager.find_duplicate_songs(),
+            {"Perfect": ["Favourite Songs", "Other"]},
         )
+
+    def test_duplicate_in_one_playlist_is_not_cross_playlist_duplicate(self):
+        self.playlist.add_song(Song("Perfect", "Ed Sheeran", "Pop"))
+        self.playlist.add_song(Song("perfect", "Another Singer", "Pop"))
+        self.manager.playlists.append(self.playlist)
+
+        self.assertEqual(self.manager.find_duplicate_songs(), {})
 
     def test_rename_playlist(self):
         self.manager.create_playlist("Old Name")

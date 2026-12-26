@@ -1,7 +1,4 @@
-
-"""
-Main module for the CET3016 Music Playlist Sorter.
-"""
+"""Run the playlist sorter's command-line menu."""
 
 from authentication import Authentication
 from song import Song
@@ -10,13 +7,12 @@ from file_manager import FileManager
 
 
 def main():
-    """Run the Music Playlist Sorter application."""
+    """Load saved playlists, log in, and show the main menu."""
 
     auth = Authentication()
     playlist_manager = PlaylistManager()
     file_manager = FileManager()
 
-    # Load previously saved playlists when the application starts.
     imported_playlists = file_manager.import_playlist("playlists.txt")
     for playlist in imported_playlists:
         playlist_manager.playlists.append(playlist)
@@ -25,7 +21,6 @@ def main():
     print("       MUSIC PLAYLIST SORTER")
     print("=" * 45)
 
-    # Keep the application at the login prompt while the lockout is active.
     authenticated = False
     while not authenticated:
         username = input("Enter username: ")

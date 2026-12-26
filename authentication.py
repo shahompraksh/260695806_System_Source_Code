@@ -1,10 +1,13 @@
+"""Handle login checks and temporary lockouts."""
+
 import time
 
 
 class Authentication:
-    """Manage user authentication and login restrictions."""
+    """Check login details and track failed attempts."""
 
     def __init__(self):
+        """Set the login details and start with no failed attempts."""
         self.username = "user123"
         self.password = "Givemetheykey123"
         self.max_attempts = 3
@@ -13,8 +16,7 @@ class Authentication:
         self.locked_until = None
 
     def authenticate(self, username, password):
-        """Check credentials and manage login attempts."""
-
+        """Return True for a valid login, unless the account is locked."""
         if self.locked_until is not None:
             if time.monotonic() < self.locked_until:
                 remaining = self.remaining_lock_time()
@@ -43,7 +45,10 @@ class Authentication:
         return False
 
     def remaining_lock_time(self):
-        """Calculate remaining lockout time."""
+        """Return whole seconds remaining in the lockout, rounded up.
+
+        Returns zero when no lockout is active or its deadline has passed.
+        """
         if self.locked_until is None:
             return 0
 

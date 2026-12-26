@@ -1,22 +1,17 @@
-
-"""
-Playlist manager module for the CET3016 Music Playlist Sorter.
-
-This module manages multiple playlists and their operations.
-"""
+"""Manage the playlists in the application."""
 
 from playlist import Playlist
 
 
 class PlaylistManager:
-    """Manage the collection of playlists in the application."""
+    """Create, find, and organize playlists."""
 
     def __init__(self):
-        """Initialise an empty collection of playlists."""
+        """Start with no playlists."""
         self.playlists = []
 
     def create_playlist(self, name):
-        """Create and store a new playlist."""
+        """Create a playlist if its name is non-empty and unused."""
         if not isinstance(name, str):
             return False
 
@@ -28,7 +23,7 @@ class PlaylistManager:
         return True
 
     def get_playlist(self, name):
-        """Find a playlist by name, ignoring letter case."""
+        """Find a playlist by name, ignoring case and surrounding spaces."""
         if not isinstance(name, str) or not name.strip():
             return None
 
@@ -40,7 +35,7 @@ class PlaylistManager:
         return None
 
     def rename_playlist(self, old_name, new_name):
-        """Rename an existing playlist."""
+        """Rename a playlist if the new name is available."""
         playlist = self.get_playlist(old_name)
 
         if not isinstance(new_name, str):
@@ -60,7 +55,7 @@ class PlaylistManager:
         return True
 
     def remove_playlist(self, name):
-        """Remove a playlist and all songs stored inside it."""
+        """Remove a playlist by name."""
         playlist = self.get_playlist(name)
 
         if playlist is None:
@@ -70,18 +65,13 @@ class PlaylistManager:
         return True
 
     def sort_playlists(self):
-        """Sort all playlists alphabetically by name."""
+        """Sort the playlist collection by name, ignoring letter case."""
         self.playlists.sort(
             key=lambda playlist: playlist.name.casefold()
         )
 
     def find_duplicate_songs(self):
-        """
-        Find repeated song names across all playlists.
-
-        Return a dictionary containing duplicate song names
-        and the names of playlists containing those songs.
-        """
+        """Return song titles that appear in more than one playlist."""
         song_occurrences = {}
 
         for playlist in self.playlists:
@@ -101,13 +91,12 @@ class PlaylistManager:
         duplicates = {}
 
         for song_key, details in song_occurrences.items():
-            if len(details["playlists"]) > 1:
-                duplicates[details["song_name"]] = list(
-                    dict.fromkeys(details["playlists"])
-                )
+            playlist_names = list(dict.fromkeys(details["playlists"]))
+            if len(playlist_names) > 1:
+                duplicates[details["song_name"]] = playlist_names
 
         return duplicates
 
     def display_playlists(self):
-        """Return all currently stored playlists."""
+        """Return a shallow copy of the manager's playlist list."""
         return list(self.playlists)

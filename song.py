@@ -1,10 +1,11 @@
+"""Represent a song in a playlist."""
+
+
 class Song:
-    """
-    Represents an individual song in the Music Playlist Sorter.
-    """
+    """Keep a song's title, singer, and genre."""
 
     def __init__(self, name, singer, genre):
-        """Initialise a song with its required details."""
+        """Set the song details."""
         self.name = name
         self.singer = singer
         self.genre = genre
@@ -16,7 +17,7 @@ class Song:
         self.genre = genre
 
     def __str__(self):
-        """Return a readable representation of the song."""
+        """Format the song details for display."""
         return (
             f"Song: {self.name} | "
             f"Singer: {self.singer} | "
