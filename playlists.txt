@@ -2,12 +2,15 @@ Playlist: Demo Pop Update
 Song: Perfect | Singer: Ed Sheeran | Genre: Pop
 
 Playlist: Demo Rock
-Song: Beliver | Singer: Dragons  | Genre: Rock 
-Song: Perfect | Singer: Ed Sheeran  | Genre: Pop
+Song: Believer | Singer: Dragons | Genre: Rock
+Song: Perfect | Singer: Ed Sheeran | Genre: Pop
 
 Playlist: Favourite Songs
 Song: Perfect | Singer: Ed Sheeran | Genre: Pop
 Song: Believer | Singer: Imagine Dragons | Genre: Rock
+
+Playlist: Hindi Song
+No songs in this playlist.
 
 Playlist: My Favourite Music
 Song: Shape of You | Singer: Ed Sheeran | Genre: Pop

@@ -1,14 +1,31 @@
-"""Read and write playlists in a text file."""
+"""Save playlists to and restore them from the application's text format."""
 
 from song import Song
 from playlist import Playlist
 
 
 class FileManager:
-    """Save and load playlist data."""
+    """Convert between Playlist objects and the application's text format.
+
+    Export writes each playlist and its songs as labeled lines. Import reads
+    that same format and rebuilds Playlist and Song objects.
+    """
 
     def export_playlists(self, playlists, filename="playlists.txt"):
-        """Write playlists to a text file."""
+        """Write playlist names and song details to a text file.
+
+        Each playlist begins with ``Playlist:`` followed by its name. Song
+        rows contain the title, singer, and genre separated by vertical bars.
+        Empty playlists receive a descriptive marker line.
+
+        Args:
+            playlists: Iterable of Playlist objects to save.
+            filename: Destination path. Defaults to ``playlists.txt``.
+
+        Returns:
+            True if writing finishes successfully; False if an operating
+            system error prevents the file from being written.
+        """
 
         try:
             with open(filename, "w", encoding="utf-8") as file:
@@ -35,7 +52,20 @@ class FileManager:
             return False
 
     def import_playlist(self, filename):
-        """Read playlists from a text file."""
+        """Build playlists from the application's text file format.
+
+        Playlist header lines start new playlists. Song lines are added to
+        the most recently declared playlist. Blank lines and empty-playlist
+        marker lines are ignored.
+
+        Args:
+            filename: Path to the text file to read.
+
+        Returns:
+            A list of Playlist objects. If the file cannot be opened or a
+            song row does not have the expected three fields, return an empty
+            list and print the error.
+        """
 
         playlists = []
         current_playlist = None
@@ -56,12 +86,16 @@ class FileManager:
                     elif line.startswith("Song: ") and current_playlist:
                         details = line[len("Song: "):].split(" | ")
 
-                        if len(details) != 3:
+                        if (
+                            len(details) != 3
+                            or not details[1].startswith("Singer: ")
+                            or not details[2].startswith("Genre: ")
+                        ):
                             raise ValueError("Invalid song format.")
 
-                        song_name = details[0].removeprefix("Song: ").strip()
-                        singer = details[1].removeprefix("Singer: ")
-                        genre = details[2].removeprefix("Genre: ")
+                        song_name = details[0].strip()
+                        singer = details[1].removeprefix("Singer: ").strip()
+                        genre = details[2].removeprefix("Genre: ").strip()
 
                         current_playlist.add_song(
                             Song(song_name, singer, genre)

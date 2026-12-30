@@ -1,17 +1,27 @@
-"""Manage the playlists in the application."""
+"""Create, look up, rename, remove, and organize application playlists."""
 
 from playlist import Playlist
 
 
 class PlaylistManager:
-    """Create, find, and organize playlists."""
+    """Own and organize the playlists available during an application run.
+
+    Playlist names are compared after trimming surrounding whitespace and
+    ignoring letter case. The ``playlists`` attribute contains Playlist
+    objects in the order used by the application.
+    """
 
     def __init__(self):
-        """Start with no playlists."""
+        """Create an empty list that will hold Playlist objects."""
         self.playlists = []
 
     def create_playlist(self, name):
-        """Create a playlist if its name is non-empty and unused."""
+        """Create and store a playlist if ``name`` is valid and unused.
+
+        Leading and trailing spaces are removed before saving. Names that
+        differ only by letter case count as the same name. Return True when
+        the playlist is created; otherwise return False.
+        """
         if not isinstance(name, str):
             return False
 
@@ -23,7 +33,11 @@ class PlaylistManager:
         return True
 
     def get_playlist(self, name):
-        """Find a playlist by name, ignoring case and surrounding spaces."""
+        """Return the playlist matching ``name``, or None if no match exists.
+
+        Surrounding spaces are ignored and matching is case-insensitive.
+        Non-string and blank names are treated as having no match.
+        """
         if not isinstance(name, str) or not name.strip():
             return None
 
@@ -35,7 +49,11 @@ class PlaylistManager:
         return None
 
     def rename_playlist(self, old_name, new_name):
-        """Rename a playlist if the new name is available."""
+        """Rename a playlist when the new trimmed name is available.
+
+        Return False if either name is invalid, the old playlist is missing,
+        or another playlist already uses the new name.
+        """
         playlist = self.get_playlist(old_name)
 
         if not isinstance(new_name, str):
@@ -55,7 +73,11 @@ class PlaylistManager:
         return True
 
     def remove_playlist(self, name):
-        """Remove a playlist by name."""
+        """Remove the playlist matching ``name`` from the collection.
+
+        Return True when a playlist was found and removed. Return False when
+        no playlist has the supplied name.
+        """
         playlist = self.get_playlist(name)
 
         if playlist is None:
@@ -65,13 +87,21 @@ class PlaylistManager:
         return True
 
     def sort_playlists(self):
-        """Sort the playlist collection by name, ignoring letter case."""
+        """Reorder the stored playlist list alphabetically by playlist name.
+
+        Letter case does not affect ordering. The existing list is sorted in
+        place, so its new order is visible to the rest of the application.
+        """
         self.playlists.sort(
             key=lambda playlist: playlist.name.casefold()
         )
 
     def find_duplicate_songs(self):
-        """Return song titles that appear in more than one playlist."""
+        """Map each repeated title to the playlists that contain it.
+
+        Title matching ignores letter case, and each playlist name appears
+        only once in the result for a given title.
+        """
         song_occurrences = {}
 
         for playlist in self.playlists:
@@ -90,7 +120,7 @@ class PlaylistManager:
 
         duplicates = {}
 
-        for song_key, details in song_occurrences.items():
+        for details in song_occurrences.values():
             playlist_names = list(dict.fromkeys(details["playlists"]))
             if len(playlist_names) > 1:
                 duplicates[details["song_name"]] = playlist_names
@@ -98,5 +128,9 @@ class PlaylistManager:
         return duplicates
 
     def display_playlists(self):
-        """Return a shallow copy of the manager's playlist list."""
+        """Return a separate list containing the same Playlist objects.
+
+        Editing the returned list does not change ``self.playlists``. The
+        Playlist objects themselves are shared between both lists.
+        """
         return list(self.playlists)

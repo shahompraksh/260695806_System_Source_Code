@@ -1,4 +1,4 @@
-"""Tests for playlists and playlist management."""
+"""Verify playlist editing and playlist manager behavior."""
 
 import unittest
 
@@ -8,10 +8,10 @@ from playlist_manager import PlaylistManager
 
 
 class TestMusicPlaylistSorter(unittest.TestCase):
-    """Check playlist operations."""
+    """Group tests for song and playlist operations."""
 
     def setUp(self):
-        """Set up an empty playlist and manager."""
+        """Create fresh objects for each test."""
         self.playlist = Playlist("Favourite Songs")
         self.manager = PlaylistManager()
 

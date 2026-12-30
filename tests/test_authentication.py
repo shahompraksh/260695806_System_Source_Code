@@ -1,4 +1,4 @@
-"""Tests for login and lockout behavior."""
+"""Verify credential checks and temporary account lockouts."""
 
 import contextlib
 import io
@@ -9,10 +9,10 @@ from authentication import Authentication
 
 
 class TestAuthentication(unittest.TestCase):
-    """Check login and lockout rules."""
+    """Group tests for authentication outcomes and lockout timing."""
 
     def setUp(self):
-        """Create a fresh authentication object."""
+        """Start each test with a new authentication state."""
         self.auth = Authentication()
 
     def test_three_failed_attempts_start_five_minute_lockout(self):

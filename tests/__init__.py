@@ -1,1 +1,1 @@
-"""Tests for the playlist sorter."""
+"""Make the project's test directory a Python package."""
